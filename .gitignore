@@ -1,0 +1,36 @@
+
+# Ignorar carpetas personales y temporales
+*.log
+*.tmp
+*.bak
+.vscode/
+.idea/
+*.exe
+*.class
+*.obj
+
+# Ignorar carpetas fuera del proyecto
+Proyectos personales/
+Downloads/
+Documentos/
+
+# Archivos de imagen (basado en tu error anterior)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de respaldo
+*~
+*.backup
+*.swp
+
+# Directorios de dependencias
+node_modules/
+vendor/
+EOF
