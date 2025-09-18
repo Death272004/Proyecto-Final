@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tarjeta</title>
+   <!-- https://youtu.be/wZniZEbPAzk?si=wMi0gKeBD1LFpWnm --> 
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 225vb;
+            margin: 0;
+            background: #523f3f;
+            flex-direction: column;
+        }
+        h1 {
+            text-align: center;
+        }
+        .Bienvenido {
+            text-align: center;
+        }
+        fieldset {
+            width: 500px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background: rgb(228, 139, 139);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        img {
+            display: block;
+            margin: 0 auto;
+            border-radius: 50%;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin: 5px 0;
+        }
+        a {
+            color: blue;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        /* Ocultar la parte extra al inicio */
+        .extra {
+            display: none;
+        }
+    </style>
+</head>
+
+<!--https://youtu.be/MJkdaVFHrto?si=kz5RwqQoqBBW-tjQ-->
+<body>
+    <fieldset>
+        <h1>Tarjeta</h1>
+        <div class="Bienvenido">
+            <h3>Bienvenido a la página de la tarjeta</h3>
+        </div>
+        <img src="https://static.wikia.nocookie.net/gen-impact/images/3/33/PNJ_Viajero_%28hermano_perdido%29.png/revision/latest?cb=20230216061732&path-prefix=es" 
+             alt="Imagen de ejemplo" width="150" height="150" />
+        <ul>
+            <li><strong>Nombre:</strong> Richard Joel Rodriguez Pinto</li>
+            <li><strong>Email:</strong> <a target="_blank" href="mailto:richard.rodriguez5@utp.ac.pa">richard.rodriguez5@utp.ac.pa</a></li>
+            <li><strong>Teléfono:</strong> (507) 6597-9717</li>
+            <li><strong>Edad:</strong> 20 años</li>
+            <li><strong>Dirección:</strong> Santa Marta - San miguelito</li>
+        </ul>
+        <hr>
+        <!-- Parte que se ve al inicio -->
+        <div class="inicial">
+            <h3>¿Quién es?</h3>
+            <p>Mi nombre es Richard Rodrigurez, Nacido el 27 de diciembre del 2004,
+                primer hijo de Yamileth Pinto y Antony Rodriguez, ingresado a la primaria
+                en 2010 en la esuela se santa librada, donde en los trancursos de los años
+                descubri lo que es actualmente mi paccion por la irfomatica y conputadoras 
+                en la cual me vi dasticamente mejor en los resutados academicos, manteniendo asi 
+                mi interes en ellos hasta entrar en el bachiller com enfasis en tecnologuia de
+                la informacion en la cual vi y aprendi mi primer leguaje de programacion el cual 
+                es C++ y actualmente haunque deje la practica de lado en ese lenguaje sigue siendo 
+                una parte inportante para mi ya que fue el que marco mi inicio en la programacion
+                ahunque fueron clases virtuales ya que nos escontravamos en cuarentena (2020) y 
+                apesar de no ver podido desarrollar una base loguica en el algoritmos y seudocodigo,
+                creo que pude desarrollar un manejo del legunaje de manera exitosa, actumente 
+                esoty manejando y apliando mi ifomacion en diversos lenguajes de programacion,
+                y auqnue ya es realidad hoy en dia, mi meta desde un inicio fue la creacion de la 
+                inteligencia artificial, la cual actumente estoy lejos de esa meta.</p><hr>
+
+            <h3>¿Pasatiempo?</h3>
+            <p>En mi tiempo libre, disfruto de edicion y creacion de videos, programacion,
+                entrenar, y difrutar de mi tiempo libre mas que nada la paz.</p><hr>
+
+            <h3>¿Hobbies?</h3>
+            <p>Mis hobbies incluyen diveros juegos tanto de mesa como de videos, 
+                algunos serian, ajedres, genshin inpact, warzone, fifa, fornite,
+                tambien parte de mis hobbies es salir ya sea teniendo un lugar espesifico 
+                a llegar o no, mas que nada son lugares a los que pueda llegar cominando..</p><hr>
+        </div>
+
+        <!-- Parte oculta al inicio -->
+        <div class="extra">
+            <h3>¿Mascotas?</h3>
+            <p>actualmente tengo 2 perros, una es una pitbull meclada con un terrier, y otro 
+                es obra del espiritu santo, no sabemos quien es el padre o si existe ahun.</p><hr>
+
+            <h3>¿Comida favorita?</h3>
+            <p>Me encanta la pizza y lazaña.</p><hr>
+
+            <h3>¿Estudios?</h3>
+            <p>Soy estudiante de la Universidad Tecnológica de Panamá (UTP).</p><hr>
+
+            <h3>¿Lenguajes de programación?</h3>
+            <p>Conozco varios lenguajes de programación, incluyendo, Java, C, C++, Arduino, 
+                tengo conocimientos de otros, pero al no ser de mi dominio, no hago enfasis en 
+                ellos, pero serian, SQL, Visual bacic, html.</p>
+            <hr>
+            <a target="_blank" href="https://www.instagram.com/r.j.r.p27?igsh=MWcyaWQ2ZWFqNTAxcg==">Visita mi Instagram</a>
+        </div>
+
+        <!-- Botón -->
+        <button id="verMas">Ver más</button>
+    </fieldset>
+
+    <script>
+        const btn = document.getElementById("verMas");
+        const extra = document.querySelector(".extra");
+
+        btn.addEventListener("click", () => {
+            if (extra.style.display === "none" || extra.style.display === "") {
+                extra.style.display = "block";
+                btn.textContent = "Ver menos";
+            } else {
+                extra.style.display = "none";
+                btn.textContent = "Ver más";
+            }
+        });
+    </script>
+</body>
+</html>
+
