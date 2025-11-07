@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Estudiantes</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap");
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: #0b1120;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 40px;
+      }
+
+      .contenedor-principal {
+        background-color: #0f172a;
+        width: 100%;
+        max-width: 900px;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 0 20px rgba(25, 40, 75, 0.6);
+      }
+
+      .titulo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .titulo h1 {
+        font-size: 1.7rem;
+        font-weight: 600;
+      }
+
+      .contador {
+        background-color: #132240;
+        color: #8fffa2;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        box-shadow: 0 0 0 1px rgba(114, 164, 236, 0.6);
+      }
+
+      .Registro-estudiante {
+        background-color: #111827;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 0 0 1px rgba(114, 164, 236, 0.4);
+      }
+
+      .sub-titulo h2 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #e2e8f0;
+      }
+
+      .fila {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .campo {
+        flex: 1;
+        min-width: 240px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        color: #a3adc2;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="number"],
+      select {
+        width: 100%;
+        background-color: #0a1525;
+        border: 1px solid #243556;
+        border-radius: 6px;
+        color: #fff;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #4a90e2;
+        box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.25);
+      }
+
+      .nota-obligatorios {
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+
+      .botones-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      input[type="submit"],
+      input[type="reset"],
+      button {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 9px 15px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #1d4ed8;
+      }
+      input[type="reset"] {
+        background-color: #475569;
+      }
+      input[type="reset"]:hover {
+        background-color: #334155;
+      }
+
+      #borrar-todo {
+        background-color: #dc2626;
+        color: white;
+        border: none;
+        padding: 9px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #borrar-todo:hover {
+        background-color: #b91c1c;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 15px;
+        border-bottom: 1px solid #243556;
+      }
+
+      th {
+        color: #a3adc2;
+        font-weight: 600;
+      }
+      td {
+        color: #e2e8f0;
+      }
+
+      .btn-eliminar {
+        background-color: #dc2626;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        color: #fff;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .btn-eliminar:hover {
+        background-color: #b91c1c;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 25px;
+        font-size: 0.9rem;
+        color: #64748b;
+      }
+
+      .campo-submit {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 15px;
+      }
+      .error {
+        color: #f87171;
+        font-size: 0.8rem;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="contenedor-principal">
+      <div class="titulo">
+        <h1>Registro de Estudiantes</h1>
+        <div id="contador-estudiantes" class="contador">0 estudiantes</div>
+      </div>
+
+      <div class="Registro-estudiante">
+        <div class="sub-titulo"><h2>Nuevo estudiante</h2></div>
+
+        <form id="form-estudiante" autocomplete="off">
+          <div class="fila">
+            <div class="campo">
+              <label for="nombre">Nombre*</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Nombre"
+              />
+              <div class="error" id="error-nombre"></div>
+            </div>
+            <div class="campo">
+              <label for="apellido">Apellido*</label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                placeholder="apellido"
+              />
+              <div class="error" id="error-apellido"></div>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label for="email">Email*</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="correo"
+              />
+              <div class="error" id="error-email"></div>
+            </div>
+            <div class="campo">
+              <label for="edad">Edad*</label>
+              <input
+                type="number"
+                id="edad"
+                name="edad"
+                placeholder="edad"
+                min="18"
+                max="100"
+              />
+              <div class="error" id="error-edad"></div>
+            </div>
+            <div class="campo">
+              <label for="carrera">Carrera*</label>
+              <input
+                type="text"
+                id="carrera"
+                name="carrera"
+                placeholder="--selecione--"
+              />
+              <div class="error" id="error-carrera"></div>
+            </div>
+          </div>
+
+          <div class="campo-submit">
+            <div class="botones-form">
+              <input type="submit" value="Agregar estudiante" />
+              <input type="reset" value="Limpiar" id="limpiar-form" />
+            </div>
+            <div class="nota-obligatorios">
+              Los campos marcados con * son obligatorios.
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div
+        class="Registro-estudiante"
+        style="display: flex; justify-content: flex-start"
+      >
+        <button id="borrar-todo">Borrar todo</button>
+      </div>
+
+      <div class="Registro-estudiante">
+        <div class="sub-titulo"><h2>Estudiantes</h2></div>
+
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Email</th>
+              <th>Edad</th>
+              <th>Carrera</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+
+        <div id="empty-state" class="empty-state">
+          No hay estudiantes registrados.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let estudiantes = [];
+      const form = document.getElementById("form-estudiante");
+      const tablaCuerpo = document.getElementById("cuerpo-tabla");
+      const emptyState = document.getElementById("empty-state");
+      const contadorElem = document.getElementById("contador-estudiantes");
+      const btnBorrarTodo = document.getElementById("borrar-todo");
+
+      function pluralize(n) {
+        return n === 1 ? "1 estudiante" : `${n} estudiantes`;
+      }
+      function actualizarContador() {
+        contadorElem.textContent = pluralize(estudiantes.length);
+      }
+      function limpiarErrores() {
+        document
+          .querySelectorAll(".error")
+          .forEach((e) => (e.textContent = ""));
+      }
+      function validarEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(String(email).toLowerCase());
+      }
+      function validarFormulario(values) {
+        limpiarErrores();
+        let valido = true;
+        if (!values.nombre) {
+          document.getElementById("error-nombre").textContent =
+            "El nombre es obligatorio";
+          valido = false;
+        }
+        if (!values.apellido) {
+          document.getElementById("error-apellido").textContent =
+            "El apellido es obligatorio";
+          valido = false;
+        }
+        if (!values.email) {
+          document.getElementById("error-email").textContent =
+            "El email es obligatorio";
+          valido = false;
+        } else if (!validarEmail(values.email)) {
+          document.getElementById("error-email").textContent =
+            "Formato de email inválido";
+          valido = false;
+        }
+        if (!values.edad && values.edad !== 0) {
+          document.getElementById("error-edad").textContent =
+            "La edad es obligatoria";
+          valido = false;
+        } else if (
+          isNaN(values.edad) ||
+          values.edad < 18 ||
+          values.edad > 100
+        ) {
+          document.getElementById("error-edad").textContent =
+            "Edad debe estar entre 18 y 100";
+          valido = false;
+        }
+        if (!values.carrera) {
+          document.getElementById("error-carrera").textContent =
+            "La carrera es obligatoria";
+          valido = false;
+        }
+        return valido;
+      }
+
+      function renderTabla() {
+        tablaCuerpo.innerHTML = "";
+        if (estudiantes.length === 0) {
+          emptyState.style.display = "block";
+        } else {
+          emptyState.style.display = "none";
+          estudiantes.forEach((est, i) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${i + 1}</td>
+              <td>${escapeHtml(est.nombre)}</td>
+              <td>${escapeHtml(est.apellido)}</td>
+              <td>${escapeHtml(est.email)}</td>
+              <td>${est.edad}</td>
+              <td>${escapeHtml(est.carrera)}</td>
+              <td><button class="btn-eliminar" data-id="${
+                est.id
+              }">Eliminar</button></td>`;
+            tablaCuerpo.appendChild(tr);
+          });
+        }
+        actualizarContador();
+      }
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const values = {
+          nombre: document.getElementById("nombre").value.trim(),
+          apellido: document.getElementById("apellido").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          edad: parseInt(document.getElementById("edad").value, 10),
+          carrera: document.getElementById("carrera").value.trim(),
+        };
+
+        if (!validarFormulario(values)) return;
+        const nuevo = {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          ...values,
+        };
+        estudiantes.push(nuevo);
+        renderTabla();
+        form.reset();
+        document.getElementById("nombre").focus();
+      });
+
+      document.getElementById("tabla").addEventListener("click", function (e) {
+        if (e.target && e.target.matches(".btn-eliminar")) {
+          const id = Number(e.target.getAttribute("data-id"));
+          if (confirm("¿Está seguro de eliminar este estudiante?")) {
+            estudiantes = estudiantes.filter((s) => s.id !== id);
+            renderTabla();
+          }
+        }
+      });
+
+      btnBorrarTodo.addEventListener("click", function () {
+        if (estudiantes.length === 0) {
+          alert("No hay estudiantes para eliminar");
+          return;
+        }
+        if (confirm("¿Desea eliminar todos los estudiantes?")) {
+          estudiantes = [];
+          renderTabla();
+        }
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        estudiantes = [];
+        renderTabla();
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

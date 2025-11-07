@@ -43,7 +43,7 @@
         margin-top: 0.5rem;
         margin-bottom: 1.5rem;
         font-family: "Montserrat", sans-serif;
-        font-weight: 600;
+        font-size: 1.5rem;
       }
 
       .contenedor-pequeno {
@@ -92,8 +92,8 @@
         flex: 1;
         background: #00247d;
         display: flex;
+        flex-direction: column;
         justify-content: center;
-        align-items: center;
       }
 
       .rojo {
@@ -107,6 +107,12 @@
         align-items: center;
         justify-content: center;
         width: auto;
+      }
+      .estrellas2 {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        margin-top: 0.4rem;
       }
       .estrella {
         width: 12px;
@@ -127,7 +133,6 @@
       .laterales_rojos {
         background-color: #ff0000;
       }
-
       .centro-blanco {
         background-color: white;
         display: flex;
@@ -174,6 +179,7 @@
         background-color: yellow;
         border-radius: 50%;
         position: absolute;
+        z-index: 1;
       }
 
       /* Guatemala */
@@ -211,6 +217,8 @@
               <div class="estrella"></div>
               <div class="estrella"></div>
               <div class="estrella"></div>
+            </div>
+            <div class="estrellas2">
               <div class="estrella"></div>
             </div>
           </div>
