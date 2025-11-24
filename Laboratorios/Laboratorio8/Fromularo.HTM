@@ -111,10 +111,8 @@
     <script>
       (() => {
         const App = (() => {
-          // Estado de la aplicación
           let estudiantes = [];
 
-          // Referencias a elementos del DOM
           const ElementosHTML = {
             form: document.querySelector("#form-estudiante"),
             tablaCuerpo: document.querySelector("#cuerpo-tabla"),
@@ -124,7 +122,6 @@
             tabla: document.querySelector("#tabla"),
           };
 
-          // Utilidades
           const utils = {
             pluralize(n) {
               return n === 1 ? "1 estudiante" : `${n} estudiantes`;
@@ -160,7 +157,6 @@
             },
           };
 
-          // Validación
           const validacion = {
             mostrarError(campo, mensaje) {
               document.getElementById(`error-${campo}`).textContent = mensaje;
@@ -209,7 +205,6 @@
             },
           };
 
-          // Renderizado
           const renderTabla = {
             actualizarContador() {
               ElementosHTML.contadorElem.textContent = utils.pluralize(
@@ -243,7 +238,6 @@
             },
           };
 
-          // Manejadores de eventos
           const handlers = {
             obtenerValores() {
               return {
@@ -291,14 +285,12 @@
             },
           };
 
-          // Inicialización
           return {
             init() {
               estudiantes = utils.cargarDeLocalStorage();
               renderTabla.renderizar();
               ElementosHTML.form.reset();
 
-              // Event listeners
               ElementosHTML.form.addEventListener(
                 "submit",
                 handlers.onFormSubmit
@@ -315,7 +307,6 @@
           };
         })();
 
-        // Iniciar cuando el DOM esté listo
         document.addEventListener("DOMContentLoaded", () => {
           App.init();
         });
