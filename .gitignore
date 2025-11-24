@@ -1,4 +1,3 @@
-
 # Ignorar carpetas personales y temporales
 *.log
 *.tmp
@@ -14,16 +13,10 @@ Proyectos personales/
 Downloads/
 Documentos/
 
-# Archivos de imagen (basado en tu error anterior)
-*.jpg
-*.jpeg
-*.png
-*.gif
-*.bmp
-
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Archivos de respaldo
 *~
@@ -33,4 +26,21 @@ Thumbs.db
 # Directorios de dependencias
 node_modules/
 vendor/
-EOF
+
+# Archivos de Office temporales
+~$*
+
+# Archivos de sistema de Windows
+NTUSER.DAT*
+ntuser.ini
+ntuser.dat*
+
+# Logs y archivos de registro
+logs/
+
+# Archivos comprimidos (excepto los que necesites para el proyecto)
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Estudiantes</title>
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body>
+    <div class="contenedor-principal">
+      <div class="titulo">
+        <h1>Registro de Estudiantes</h1>
+        <div id="contador-estudiantes" class="contador">0 estudiantes</div>
+      </div>
+
+      <div class="Registro-estudiante">
+        <h2 class="sub-titulo">Nuevo estudiante</h2>
+
+        <form id="form-estudiante" autocomplete="off">
+          <div class="fila">
+            <div class="campo">
+              <label for="nombre">Nombre*</label>
+              <input type="text" id="nombre" placeholder="Nombre" />
+              <div class="error" id="error-nombre"></div>
+            </div>
+            <div class="campo">
+              <label for="apellido">Apellido*</label>
+              <input type="text" id="apellido" placeholder="Apellido" />
+              <div class="error" id="error-apellido"></div>
+            </div>
+          </div>
+
+          <div class="fila">
+            <div class="campo">
+              <label for="email">Email*</label>
+              <input type="email" id="email" placeholder="Correo" />
+              <div class="error" id="error-email"></div>
+            </div>
+            <div class="campo">
+              <label for="edad">Edad*</label>
+              <input
+                type="number"
+                id="edad"
+                placeholder="Edad"
+                min="18"
+                max="100"
+              />
+              <div class="error" id="error-edad"></div>
+            </div>
+            <div class="campo">
+              <label for="carrera">Carrera*</label>
+              <select id="carrera">
+                <option value="">-- Seleccione una carrera --</option>
+                <option value="Ingeniería en Sistemas">
+                  Ingeniería en Sistemas
+                </option>
+                <option value="Ingeniería Civil">Ingeniería Civil</option>
+                <option value="Administración de Empresas">
+                  Administración de Empresas
+                </option>
+                <option value="Contaduría Pública">Contaduría Pública</option>
+                <option value="Derecho">Derecho</option>
+                <option value="Medicina">Medicina</option>
+                <option value="Arquitectura">Arquitectura</option>
+                <option value="Psicología">Psicología</option>
+              </select>
+              <div class="error" id="error-carrera"></div>
+            </div>
+          </div>
+
+          <div class="campo-submit">
+            <div class="botones-form">
+              <input type="submit" value="Agregar estudiante" />
+              <input type="reset" value="Limpiar" />
+            </div>
+            <div class="nota-obligatorios">
+              Los campos marcados con * son obligatorios.
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="Registro-estudiante">
+        <button id="borrar-todo">Borrar todo</button>
+      </div>
+
+      <div class="Registro-estudiante">
+        <h2 class="sub-titulo">Estudiantes</h2>
+
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Email</th>
+              <th>Edad</th>
+              <th>Carrera</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+
+        <div id="empty-state" class="empty-state">
+          No hay estudiantes registrados.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const App = (() => {
+          // Estado de la aplicación
+          let estudiantes = [];
+
+          // Referencias a elementos del DOM
+          const ElementosHTML = {
+            form: document.querySelector("#form-estudiante"),
+            tablaCuerpo: document.querySelector("#cuerpo-tabla"),
+            emptyState: document.querySelector("#empty-state"),
+            contadorElem: document.querySelector("#contador-estudiantes"),
+            btnBorrarTodo: document.querySelector("#borrar-todo"),
+            tabla: document.querySelector("#tabla"),
+          };
+
+          // Utilidades
+          const utils = {
+            pluralize(n) {
+              return n === 1 ? "1 estudiante" : `${n} estudiantes`;
+            },
+
+            escapeHtml(text) {
+              return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+            },
+
+            validarEmail(email) {
+              const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              return re.test(String(email).toLowerCase());
+            },
+
+            limpiarErrores() {
+              document
+                .querySelectorAll(".error")
+                .forEach((e) => (e.textContent = ""));
+            },
+
+            guardarEnLocalStorage() {
+              localStorage.setItem("estudiantes", JSON.stringify(estudiantes));
+            },
+
+            cargarDeLocalStorage() {
+              const datos = localStorage.getItem("estudiantes");
+              return datos ? JSON.parse(datos) : [];
+            },
+          };
+
+          // Validación
+          const validacion = {
+            mostrarError(campo, mensaje) {
+              document.getElementById(`error-${campo}`).textContent = mensaje;
+            },
+
+            validarFormulario(values) {
+              utils.limpiarErrores();
+              let valido = true;
+
+              if (!values.nombre) {
+                this.mostrarError("nombre", "El nombre es obligatorio");
+                valido = false;
+              }
+
+              if (!values.apellido) {
+                this.mostrarError("apellido", "El apellido es obligatorio");
+                valido = false;
+              }
+
+              if (!values.email) {
+                this.mostrarError("email", "El email es obligatorio");
+                valido = false;
+              } else if (!utils.validarEmail(values.email)) {
+                this.mostrarError("email", "Formato de email inválido");
+                valido = false;
+              }
+
+              if (!values.edad && values.edad !== 0) {
+                this.mostrarError("edad", "La edad es obligatoria");
+                valido = false;
+              } else if (
+                isNaN(values.edad) ||
+                values.edad < 18 ||
+                values.edad > 100
+              ) {
+                this.mostrarError("edad", "Edad debe estar entre 18 y 100");
+                valido = false;
+              }
+
+              if (!values.carrera) {
+                this.mostrarError("carrera", "La carrera es obligatoria");
+                valido = false;
+              }
+
+              return valido;
+            },
+          };
+
+          // Renderizado
+          const renderTabla = {
+            actualizarContador() {
+              ElementosHTML.contadorElem.textContent = utils.pluralize(
+                estudiantes.length
+              );
+            },
+
+            renderizar() {
+              const { tablaCuerpo, emptyState } = ElementosHTML;
+              tablaCuerpo.innerHTML = "";
+              const hayEstudiantes = estudiantes.length > 0;
+
+              emptyState.style.display = hayEstudiantes ? "none" : "block";
+
+              if (hayEstudiantes) {
+                estudiantes.forEach((est, i) => {
+                  const tr = document.createElement("tr");
+                  tr.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td>${utils.escapeHtml(est.nombre)}</td>
+                    <td>${utils.escapeHtml(est.apellido)}</td>
+                    <td>${utils.escapeHtml(est.email)}</td>
+                    <td>${est.edad}</td>
+                    <td>${utils.escapeHtml(est.carrera)}</td>
+                    <td><button class="btn-eliminar" data-index="${i}">Eliminar</button></td>`;
+                  tablaCuerpo.appendChild(tr);
+                });
+              }
+
+              this.actualizarContador();
+            },
+          };
+
+          // Manejadores de eventos
+          const handlers = {
+            obtenerValores() {
+              return {
+                nombre: document.getElementById("nombre").value.trim(),
+                apellido: document.getElementById("apellido").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                edad: parseInt(document.getElementById("edad").value, 10),
+                carrera: document.getElementById("carrera").value.trim(),
+              };
+            },
+
+            onFormSubmit(e) {
+              e.preventDefault();
+              const values = handlers.obtenerValores();
+
+              if (!validacion.validarFormulario(values)) return;
+
+              estudiantes.push(values);
+              utils.guardarEnLocalStorage();
+              renderTabla.renderizar();
+              ElementosHTML.form.reset();
+              document.getElementById("nombre").focus();
+            },
+
+            onDeleteClick(e) {
+              if (!e.target.matches(".btn-eliminar")) return;
+
+              const index = Number(e.target.getAttribute("data-index"));
+              if (confirm("¿Está seguro de eliminar este estudiante?")) {
+                estudiantes.splice(index, 1);
+                utils.guardarEnLocalStorage();
+                renderTabla.renderizar();
+              }
+            },
+
+            onBorrarTodo() {
+              if (estudiantes.length === 0)
+                return alert("No hay estudiantes para eliminar");
+
+              if (confirm("¿Desea eliminar todos los estudiantes?")) {
+                estudiantes = [];
+                utils.guardarEnLocalStorage();
+                renderTabla.renderizar();
+              }
+            },
+          };
+
+          // Inicialización
+          return {
+            init() {
+              estudiantes = utils.cargarDeLocalStorage();
+              renderTabla.renderizar();
+              ElementosHTML.form.reset();
+
+              // Event listeners
+              ElementosHTML.form.addEventListener(
+                "submit",
+                handlers.onFormSubmit
+              );
+              ElementosHTML.tabla.addEventListener(
+                "click",
+                handlers.onDeleteClick
+              );
+              ElementosHTML.btnBorrarTodo.addEventListener(
+                "click",
+                handlers.onBorrarTodo
+              );
+            },
+          };
+        })();
+
+        // Iniciar cuando el DOM esté listo
+        document.addEventListener("DOMContentLoaded", () => {
+          App.init();
+        });
+      })();
+    </script>
+  </body>
+</html>
