@@ -1,0 +1,1456 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap");
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+    background-image: radial-gradient(circle, #000000 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 30px 20px;
+    font-family: 'Montserrat', sans-serif;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.contenedor-all {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    min-height: 600px;
+}
+.contenedor-form {
+    width: 500px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+.title {
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: aqua;
+    color: #333333;
+    border: #000000 5px solid;
+    rotate: -5deg;
+    margin: 10px;
+    padding: 10px 0 10px 0;
+    box-shadow: #000000 5px 5px 0px 0px ;
+}
+
+button {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    border: 5px solid #000000;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    margin: 5px;
+    box-shadow: #000000 5px 5px 0px 0px ;
+}
+.btn-buscard {
+    width: 115px;
+    height: 50px;
+    background-color: aqua;
+}
+.btn-historico {
+    width: 120px;
+    height: 50px;
+}
+.btn-vs {
+    width: 70px;
+    height: 50px;
+}
+.btn-favoritos {
+    width: 125px;
+    height: 50px;
+}
+
+.btn-buscar {
+    width: 100px;
+    height: 50px;
+    background-color: #fa3e45 ;
+    color: #ffffff;
+}
+
+.input-text{
+    width: 200px;
+    height: 50px;
+    padding: 10px;
+    margin: 10px;
+    border: 3px solid #000000;
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: #000000 5px 5px 0px 0px ;
+}
+.input-text:hover {
+    background-color: #d1d1d1;
+    transform: translate(5px, 5px);
+}
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    max-width: 525px;
+    rotate: -20deg;
+    opacity: 0.9;
+    z-index: 1;
+}
+.pokebola { 
+    width: 525px;
+    height: 525px;
+    border-radius: 100%; 
+    border: 12.5px solid #000000;
+    box-shadow: #828a89 20px 15px 0px 0px ;
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pokebola-rojo {
+    width: 100%;
+    height: 200px;
+    flex: 1;
+    background-color: #fa3e45 ;
+    border-bottom: #000000 20px solid;
+    overflow: hidden;
+}
+.pokebola-blanco {
+    width: 100%;
+    height: 200px;
+    flex: 1;
+    border-top: #000000 20px solid;
+    background-color: #FFFFFF;
+}
+.circulo {
+    width: 125px;
+    height: 125px;
+    background-color: #FFFFFF;
+    border: 15px solid #000000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute; 
+}
+
+/* Estilos para secciones de información */
+.seccion-info {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.seccion-info h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #000000;
+    padding-bottom: 5px;
+}
+
+/* Estilos para habilidades */
+.habilidades-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.habilidad-badge {
+    background-color: #4caf50;
+    color: #ffffff;
+    padding: 8px 15px;
+    border: 3px solid #000000;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    box-shadow: #000000 3px 3px 0px 0px;
+}
+
+.habilidad-oculta {
+    background-color: #ffeb3b;
+    color: #000000;
+}
+
+/* Estilos para estadísticas con barras */
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.stat-nombre {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    min-width: 140px;
+    text-align: left;
+}
+
+.stat-barra-container {
+    flex: 1;
+    height: 25px;
+    background-color: #ffffff;
+    border: 3px solid #000000;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-barra {
+    height: 100%;
+    background-color: #00d4d4;
+    transition: width 0.5s ease;
+}
+
+.stat-valor {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Estilos para la forma base destacada */
+.forma-base-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.flecha-base {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #000000;
+}
+
+.card-forma-base {
+    background-color: #00d4d4;
+    border: 5px solid #000000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: #000000 5px 5px 0px 0px;
+    transition: all 0.2s;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.card-forma-base:hover {
+    background-color: #ffeb3b;
+    transform: translate(-2px, -2px);
+    box-shadow: #000000 7px 7px 0px 0px;
+}
+
+.card-forma-base.evolucion-actual {
+    background-color: #00d4d4;
+    cursor: default;
+    font-weight: 700;
+}
+
+.card-forma-base.evolucion-actual:hover {
+    background-color: #00d4d4;
+    transform: none;
+    box-shadow: #000000 5px 5px 0px 0px;
+}
+
+.sprite-forma-base {
+    width: 100px;
+    height: 100px;
+    image-rendering: pixelated;
+}
+
+.nombre-forma-base {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Estilos para el grid de evoluciones */
+.grid-evoluciones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.card-evolucion {
+    background-color: #ffffff;
+    border: 4px solid #000000;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: #000000 4px 4px 0px 0px;
+    transition: all 0.2s;
+    cursor: pointer;
+    min-height: 120px;
+}
+
+.card-evolucion:hover {
+    background-color: #ffeb3b;
+    transform: translate(-2px, -2px);
+    box-shadow: #000000 6px 6px 0px 0px;
+}
+
+/* Estilos para cards de evolución ramificada con flecha */
+.card-evolucion-ramificada {
+    background-color: #ffffff;
+    border: 4px solid #000000;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: #000000 4px 4px 0px 0px;
+}
+
+.sprite-evolucion-card {
+    width: 70px;
+    height: 70px;
+    image-rendering: pixelated;
+}
+
+.nombre-evolucion {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-align: center;
+    word-break: break-word;
+}
+
+/* Estilos para línea pre-ramificación */
+.linea-pre-ramificacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+/* Estilos para evoluciones lineales */
+.evoluciones-lineales {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.card-evolucion-lineal {
+    background-color: #ffffff;
+    border: 4px solid #000000;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: #000000 4px 4px 0px 0px;
+    transition: all 0.2s;
+    cursor: pointer;
+    min-width: 120px;
+}
+
+.card-evolucion-lineal:hover {
+    background-color: #ffeb3b;
+    transform: translate(-2px, -2px);
+    box-shadow: #000000 6px 6px 0px 0px;
+}
+
+.card-evolucion-lineal.evolucion-actual {
+    background-color: #00d4d4;
+    cursor: default;
+    font-weight: 700;
+}
+
+.card-evolucion-lineal.evolucion-actual:hover {
+    background-color: #00d4d4;
+    transform: none;
+    box-shadow: #000000 4px 4px 0px 0px;
+}
+
+.sprite-evolucion-lineal {
+    width: 80px;
+    height: 80px;
+    image-rendering: pixelated;
+}
+
+.nombre-evolucion-lineal {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.flecha-evolucion {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000000;
+}
+
+/* Estilos para el indicador de fuente de datos */
+.indicador-fuente {
+    position: absolute;
+    top: 0px;
+    left: 20px;
+    display: flex;
+    justify-content: start;
+    align-content: start;
+    gap: 10px;
+    z-index: 10;
+}
+
+.indicador-label {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 2px 3px;
+    border: 3px solid #000000;
+    z-index: 11;
+}
+
+.indicador-badge {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 2px 3px;
+    border: 3px solid #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 11;
+}
+
+.desde-cache {
+    background-color: #4caf50;
+    color: #ffffff;
+}
+
+.desde-api {
+    background-color: #00d4d4;
+    color: #000000;
+}
+
+/* Estilos para la imagen principal del Pokémon */
+.sprite-pokemon-principal {
+    display: block;
+    margin: 20px auto;
+    max-width: 200px;
+    height: auto;
+}
+
+/* Estilos para el botón de favorito */
+.btn-favorito {
+    background-color: #ff6b9d;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    padding: 10px 20px;
+    border: 4px solid #000000;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: #000000 4px 4px 0px 0px;
+    margin: 15px auto;
+    display: block;
+    width: fit-content;
+    line-height: 1;
+}
+
+.btn-favorito:hover {
+    background-color: #ff4081;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 2px 2px 0px 0px;
+}
+
+.btn-favorito.favorito-activo {
+    background-color: #e91e63;
+}
+
+/* Estilos para la lista de favoritos */
+.lista-favoritos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.favorito-card {
+    background-color: #ffffff;
+    border: 5px solid #000000;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: #000000 5px 5px 0px 0px;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.favorito-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: #000000 7px 7px 0px 0px;
+}
+
+.sprite-favorito-card {
+    width: 70px;
+    height: 70px;
+    image-rendering: pixelated;
+    border: 3px solid #000000;
+    background-color: #f0f0f0;
+    padding: 5px;
+}
+
+.favorito-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.favorito-numero {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: #000000;
+}
+
+.favorito-tipos {
+    display: flex;
+    gap: 8px;
+}
+
+.tipo-badge {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 5px 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 2px solid #000000;
+}
+
+.btn-corazon-favorito {
+    background-color: #ff4444;
+    color: #ffffff;
+    font-size: 2rem;
+    padding: 10px 20px;
+    border: 4px solid #000000;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: #000000 3px 3px 0px 0px;
+    line-height: 1;
+}
+
+.btn-corazon-favorito:hover {
+    background-color: #cc0000;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 1px 1px 0px 0px;
+}
+
+.btn-ver-detalle {
+    background-color: #00d4d4;
+    color: #000000;
+    font-size: 0.85rem;
+    padding: 10px 15px;
+    border: 4px solid #000000;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: #000000 3px 3px 0px 0px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.btn-ver-detalle:hover {
+    background-color: #00b8b8;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 1px 1px 0px 0px;
+}
+
+.historico-card {
+    cursor: pointer;
+}
+
+.historico-card:hover {
+    background-color: #fffde7;
+}
+
+.btn-limpiar-favoritos {
+    background-color: #ff4444;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 15px 30px;
+    border: 5px solid #000000;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: #000000 5px 5px 0px 0px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.btn-limpiar-favoritos:hover {
+    background-color: #cc0000;
+    transform: translate(3px, 3px);
+    box-shadow: #000000 2px 2px 0px 0px;
+}
+
+.btn-evolucion {
+    background-color: #00d4d4;
+    color: #000000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border: 4px solid #000000;
+    cursor: pointer;
+    text-transform: capitalize;
+    transition: all 0.2s;
+    box-shadow: #000000 4px 4px 0px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-evolucion:hover {
+    background-color: #00b8b8;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 2px 2px 0px 0px;
+}
+
+.btn-evolucion:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.cadena-completa {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border: 3px solid #000000;
+}
+
+.cadena-completa p {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.btn-evolucion-mini {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 8px 15px;
+    border: 3px solid #000000;
+    cursor: pointer;
+    text-transform: capitalize;
+    transition: all 0.2s;
+    box-shadow: #000000 3px 3px 0px 0px;
+    margin: 5px;
+}
+
+.btn-evolucion-mini:hover {
+    background-color: #e0e0e0;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 1px 1px 0px 0px;
+}
+
+.btn-evolucion-mini.activo {
+    background-color: #ffeb3b;
+    font-weight: 700;
+    border-width: 4px;
+}
+
+/* Estilos para el modal */
+.modal-overlay {
+    display: none;
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.modal-contenido {
+    background-color: #fff;
+    padding: 20px;
+    border: 5px solid #000;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: #000 10px 10px 0px 0px;
+    position: relative;
+    overflow-y: visible;
+}
+
+.modal-cerrar {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-cerrar:hover,
+.modal-cerrar:focus {
+    color: #000;
+}
+
+/* Estilos para el selector de tipo de búsqueda */
+.select-busqueda {
+    width: 150px;
+    height: 50px;
+    padding: 10px;
+    margin: 5px;
+    border: 5px solid #000000;
+    font-size: 0.7rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    background-color: #ffeb3b;
+    cursor: pointer;
+    box-shadow: #000000 5px 5px 0px 0px;
+    transition: all 0.2s;
+}
+
+.select-busqueda:hover {
+    background-color: #d8b647;
+    box-shadow: none;
+    transform: translate(5px, 5px);
+}
+
+.select-busqueda:focus {
+    outline: none;
+    background-color: #ffeb3b;
+}
+
+/* Estilos para el grid de búsqueda por habilidades */
+.grid-habilidades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.pokemon-card-habilidad {
+    background-color: #ffffff;
+    border: 4px solid #000000;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: #000000 4px 4px 0px 0px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.pokemon-card-habilidad:hover {
+    background-color: #ffeb3b;
+    transform: translate(-2px, -2px);
+    box-shadow: #000000 6px 6px 0px 0px;
+}
+
+.sprite-habilidad {
+    width: 70px;
+    height: 70px;
+    image-rendering: pixelated;
+}
+
+.nombre-pokemon-habilidad {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    margin: 0;
+    text-align: center;
+    word-break: break-word;
+}
+
+.id-pokemon-habilidad {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: #666;
+    margin: 0;
+}
+
+.total-resultados {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.mensaje-limite {
+    background-color: #f0f0f0;
+    cursor: default;
+    font-weight: 600;
+    color: #666;
+}
+
+.mensaje-limite:hover {
+    background-color: #f0f0f0;
+    transform: none;
+    box-shadow: #000000 4px 4px 0px 0px;
+}
+
+.ayuda-habilidades {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+}
+/* ===== ESTILOS PARA INTERFAZ VS BATALLA ===== */
+.batalla-vs-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.title-vs {
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    text-align: center;
+    background-color: aqua;
+    color: #333333;
+    border: #000000 5px solid;
+    padding: 15px 0;
+    box-shadow: #000000 5px 5px 0px 0px;
+    margin: 0 0 20px 0;
+}
+
+.batalla-controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.batalla-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.batalla-header {
+    background-color: #ffffff;
+    border: 5px solid #000000;
+    padding: 8px 20px;
+    box-shadow: #000000 5px 5px 0px 0px;
+}
+
+.batalla-numero {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #000000;
+}
+
+.batalla-vs-texto {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vs-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: #dd1010;
+}
+
+.input-vs {
+    width: 250px;
+    height: 50px;
+    padding: 10px;
+    border: 3px solid #000000;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: #000000 5px 5px 0px 0px;
+    background-color: #d1d1d1;
+    text-transform: uppercase;
+}
+
+.input-vs:focus {
+    outline: none;
+    background-color: #ffffff;
+}
+
+.btn-buscar-vs {
+    width: 100px;
+    height: 50px;
+    background-color: #fa3e45;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 5px solid #000000;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: #000000 5px 5px 0px 0px;
+    transition: all 0.2s;
+}
+
+.btn-buscar-vs:hover {
+    background-color: #e02e34;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 3px 3px 0px 0px;
+}
+
+.btn-buscar-vs:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+}
+
+.batalla-logo {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-batallar {
+    width: 200px;
+    max-width: 400px;
+    height: 60px;
+    background-color: #fa3e45;
+    color: #ffffff;
+    border: 5px solid #000000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: #000000 5px 5px 0px 0px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 20px;
+}
+
+.btn-batallar:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.btn-batallar:not(:disabled):hover {
+    background-color: #e02e34;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 3px 3px 0px 0px;
+}
+
+.btn-batallar:not(:disabled):active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+}
+
+.espadas-icono-btn {
+    font-size: 1.5rem;
+}
+
+.texto-batalla {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.batalla-resultados {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.batalla-card {
+    flex: 1;
+    height: 235px;
+    width: 200px;
+    background-color: #ffffff;
+    border: 5px solid #000000;
+    box-shadow: #000000 5px 5px 0px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 8px;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.batalla-card-centro {
+    flex: 0.3;
+    height: 100px;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.interrogacion {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 3.5rem;
+    color: #cccccc;
+    margin-top: 30px;
+}
+
+.espadas-icono {
+    font-size: 2rem;
+}
+
+.batalla-card-centro .espadas-icono {
+    margin-top: 40px;
+}
+
+.badge-cache {
+    background-color: #4caf50;
+    color: #ffffff;
+    padding: 5px 15px;
+    border: 3px solid #000000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: #000000 2px 2px 0px 0px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.badge-cache::before {
+    content: '💾';
+}
+
+/* Estilos para Pokémon mostrados en batalla */
+.batalla-card .pokemon-batalla-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-top: 5px;
+}
+
+.batalla-card .pokemon-batalla-info {
+    text-align: center;
+    margin-top: 5px;
+}
+
+.batalla-card .pokemon-batalla-numero {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: #666;
+}
+
+.batalla-card .pokemon-batalla-nombre {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin: 3px 0;
+}
+
+.batalla-card .pokemon-tipos {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-top: 5px;
+    flex-wrap: wrap;
+}
+
+.batalla-card .tipo-badge {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 3px 8px;
+    border: 2px solid #000000;
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: #000000 1px 1px 0px 0px;
+}
+
+.batalla-card .btn-favorito-batalla {
+    width: 40px;
+    height: 40px;
+    background-color: #ff6b9d;
+    color: #ffffff;
+    border: 3px solid #000000;
+    box-shadow: #000000 3px 3px 0px 0px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 8px;
+    margin-bottom: 0;
+    margin-left: 5px;
+    margin-right: 5px;
+    line-height: 1;
+}
+
+.batalla-card .btn-favorito-batalla:hover {
+    transform: translate(2px, 2px);
+    box-shadow: #000000 1px 1px 0px 0px;
+}
+
+.batalla-card .btn-favorito-batalla.favorito {
+    background-color: #ff1744;
+}
+
+/* ===== ESTILOS PARA RESULTADOS DE BATALLA ===== */
+#resultados-batalla {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.resultado-header {
+    margin-bottom: 25px;
+}
+
+.resultado-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    text-align: center;
+    background-color: #ffffff;
+    color: #000000;
+    border: 5px solid #000000;
+    border-style: dashed;
+    padding: 15px;
+    box-shadow: none;
+    margin: 0;
+}
+
+.resultado-pokemon-cards {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.resultado-card {
+    flex: 1;
+    background-color: #e0e0e0;
+    border: 5px solid #000000;
+    padding: 15px;
+    box-shadow: #000000 5px 5px 0px 0px;
+    position: relative;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resultado-card.ganador {
+    background-color: #90EE90;
+}
+
+.resultado-card.perdedor {
+    background-color: #ffffff;
+}
+
+.resultado-card.empate {
+    background-color: #FFD700;
+}
+
+.badge-ganador {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #FFD700;
+    color: #000000;
+    padding: 5px 15px;
+    border: 3px solid #000000;
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: #000000 2px 2px 0px 0px;
+}
+
+.resultado-pokemon-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.resultado-pokemon-nombre {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin: 10px 0 5px 0;
+    text-align: center;
+}
+
+.resultado-pokemon-tipos {
+    display: flex;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.resultado-pokemon-stats {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fa3e45;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.resultado-vs {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    color: #fa3e45;
+    flex: 0 0 auto;
+}
+
+.analisis-batalla {
+    background-color: #f5f5f5;
+    border: 5px solid #000000;
+    padding: 20px;
+    box-shadow: #000000 5px 5px 0px 0px;
+    margin-bottom: 20px;
+}
+
+.analisis-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-align: center;
+    margin: 0 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #000000;
+}
+
+.ventajas-tipo-seccion,
+.comparacion-stats-seccion,
+.calculo-puntaje-seccion {
+    margin-bottom: 25px;
+}
+
+.seccion-subtitulo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 0 15px 0;
+    padding: 8px;
+    background-color: #ffffff;
+    border: 3px solid #000000;
+    text-align: left;
+}
+
+.ventaja-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 3px solid #000000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.ventaja-item.ventaja {
+    background-color: #90EE90;
+}
+
+.ventaja-item.desventaja {
+    background-color: #ff6b6b;
+    color: #ffffff;
+}
+
+.ventaja-multiplicador {
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+.ventaja-descripcion {
+    font-size: 0.75rem;
+    margin-top: 3px;
+}
+
+.stat-comparacion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.stat-valor-izq,
+.stat-valor-der {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 40px;
+}
+
+.stat-valor-izq {
+    text-align: right;
+    color: #2196F3;
+}
+
+.stat-valor-der {
+    text-align: left;
+    color: #fa3e45;
+}
+
+.stat-barra-comparacion {
+    flex: 1;
+    height: 30px;
+    background-color: #e0e0e0;
+    border: 3px solid #000000;
+    position: relative;
+    display: flex;
+}
+
+.stat-barra-izq {
+    background-color: #2196F3;
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.stat-barra-der {
+    background-color: #fa3e45;
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.stat-nombre-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    background-color: #ffffff;
+    padding: 2px 8px;
+    border: 2px solid #000000;
+    z-index: 1;
+}
+
+.calculo-item {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    padding: 8px;
+    background-color: #ffffff;
+    border: 2px solid #000000;
+}
+
+.calculo-valor {
+    font-weight: 900;
+}
+
+.puntaje-final {
+    background-color: #FFD700;
+    border: 4px solid #000000;
+    padding: 15px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    box-shadow: #000000 3px 3px 0px 0px;
+}
+
+.btn-volver-vs {
+    width: 100%;
+    max-width: 300px;
+    height: 50px;
+    background-color: #00d4d4;
+    color: #000000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 5px solid #000000;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: #000000 5px 5px 0px 0px;
+    transition: all 0.2s;
+    display: block;
+    margin: 0 auto;
+}
+
+.btn-volver-vs:hover {
+    background-color: #00b8b8;
+    transform: translate(2px, 2px);
+    box-shadow: #000000 3px 3px 0px 0px;
+}
+
+.btn-volver-vs:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+}

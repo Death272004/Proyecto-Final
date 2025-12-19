@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Final</title>
+    <link rel="stylesheet" href="Color.css" />
+    <script src="PokeAPI.js" defer></script>
+  </head>
+  <body>
+    <div class="contenedor-all">
+      <div class="contenedor-form">
+        <h1 class="title" id="titulo-principal">POKEMON FINDER</h1>
+        <div class="linea1">
+          <button type="button" class="btn-buscard">🔍Buscar</button>
+          <button type="button" class="btn-historico">📜Histórico</button>
+          <button type="button" class="btn-vs">⚔️​Vs</button>
+          <button type="button" class="btn-favoritos">❤️​Favoritos</button>
+        </div>
+        <div class="linea2">
+          <select class="select-busqueda" id="tipo-busqueda">
+            <option value="pokemon">👾Pokémon</option>
+            <option value="habilidad">👾Habilidad</option>
+          </select>
+          <input type="text" class="input-text" placeholder="NOMBRE O ID..." />
+          <button type="button" class="btn-buscar">Buscar</button>
+        </div>
+        <div class="batalla-vs-container" style="display: none">
+          <div class="batalla-controles">
+            <div class="batalla-panel">
+              <input
+                type="text"
+                class="input-vs"
+                id="input-pokemon1"
+                placeholder="POKÉMON 1..."
+              />
+              <button type="button" class="btn-buscar-vs" data-player="1">
+                BUSCAR
+              </button>
+            </div>
+
+            <div class="batalla-vs-texto">
+              <span class="vs-label">VS:</span>
+            </div>
+
+            <div class="batalla-panel">
+              <input
+                type="text"
+                class="input-vs"
+                id="input-pokemon2"
+                placeholder="POKÉMON 2..."
+              />
+              <button type="button" class="btn-buscar-vs" data-player="2">
+                BUSCAR
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-batallar" id="btn-batalla" disabled>
+            <span class="espadas-icono-btn">⚔️</span>
+            <span class="texto-batalla">¡BATALLAR!</span>
+          </button>
+
+          <div class="batalla-resultados">
+            <div class="batalla-card" id="pokemon1-card">
+              <span class="interrogacion">?</span>
+            </div>
+            <div class="batalla-card batalla-card-centro">
+              <span class="espadas-icono">⚔️</span>
+            </div>
+            <div class="batalla-card" id="pokemon2-card">
+              <span class="interrogacion">?</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pantalla de resultados de batalla -->
+        <div id="resultados-batalla" style="display: none">
+          <div class="resultado-header">
+            <h2 class="resultado-titulo">⚔️ RESULTADO DE LA BATALLA ⚔️</h2>
+          </div>
+
+          <div class="resultado-pokemon-cards">
+            <div class="resultado-card" id="resultado-pokemon1"></div>
+            <div class="resultado-vs">VS</div>
+            <div class="resultado-card" id="resultado-pokemon2"></div>
+          </div>
+
+          <div class="analisis-batalla">
+            <h3 class="analisis-titulo">📊 ANÁLISIS DE BATALLA</h3>
+
+            <div class="ventajas-tipo-seccion">
+              <h4 class="seccion-subtitulo">⚡ VENTAJAS DE TIPO</h4>
+              <div id="ventajas-tipo-contenido"></div>
+            </div>
+
+            <div class="comparacion-stats-seccion">
+              <h4 class="seccion-subtitulo">📈 COMPARACIÓN DE STATS</h4>
+              <div id="comparacion-stats-contenido"></div>
+            </div>
+
+            <div class="calculo-puntaje-seccion">
+              <h4 class="seccion-subtitulo">🧮 CÁLCULO DEL PUNTAJE</h4>
+              <div id="calculo-puntaje-contenido"></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn-volver-vs"
+            id="btn-volver-resultados"
+          >
+            VOLVER A VS
+          </button>
+        </div>
+
+        <div id="pokemon-modal" class="modal-overlay">
+          <div class="modal-contenido">
+            <span
+              class="modal-cerrar"
+              onclick="document.getElementById('pokemon-modal').style.display='none'"
+              >&times;</span
+            >
+            <div id="pokemon-info"></div>
+          </div>
+        </div>
+      </div>
+      <div class="contenedor">
+        <div class="circulo"></div>
+        <div class="pokebola">
+          <div class="pokebola-rojo"></div>
+          <div class="pokebola-blanco"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
