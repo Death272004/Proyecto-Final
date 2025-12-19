@@ -406,6 +406,39 @@ button {
     box-shadow: #000000 4px 4px 0px 0px;
 }
 
+/* Estilo para el nombre genérico intermedio (LYCANROC) */
+.card-evolucion-lineal.evolucion-nombre-generico {
+    background-color: #ffffff;
+    border: 4px solid #000000;
+    cursor: default;
+    font-weight: 700;
+    border-style: dashed;
+}
+
+.card-evolucion-lineal.evolucion-nombre-generico:hover {
+    background-color: #ffffff;
+    transform: none;
+    box-shadow: #000000 4px 4px 0px 0px;
+}
+
+/* Estilo para el nombre genérico en el grid */
+.card-evolucion.evolucion-nombre-generico {
+    background-color: #ffffff;
+    border: 4px solid #000000;
+    cursor: default;
+    font-weight: 700;
+    border-style: dashed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-evolucion.evolucion-nombre-generico:hover {
+    background-color: #ffffff;
+    transform: none;
+    box-shadow: #000000 4px 4px 0px 0px;
+}
+
 .sprite-evolucion-lineal {
     width: 80px;
     height: 80px;

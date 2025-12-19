@@ -397,6 +397,26 @@ async function MostrarPokemon(pokemon, speciesData, evolutionData, fuente = 'api
         }
         
         recorrer(chain);
+        
+        // CASO ESPECIAL PARA ROCKRUFF: Agregar manualmente todas las formas de Lycanroc
+        // La PokeAPI tiene un bug donde solo muestra lycanroc-midday en la cadena evolutiva
+        if (evoluciones.includes('rockruff')) {
+            // Verificar si ya tiene alguna forma de Lycanroc
+            const tieneLycanroc = evoluciones.some(e => e.includes('lycanroc'));
+            if (tieneLycanroc) {
+                // Asegurar que están todas las formas
+                if (!evoluciones.includes('lycanroc-midday')) {
+                    evoluciones.push('lycanroc-midday');
+                }
+                if (!evoluciones.includes('lycanroc-midnight')) {
+                    evoluciones.push('lycanroc-midnight');
+                }
+                if (!evoluciones.includes('lycanroc-dusk')) {
+                    evoluciones.push('lycanroc-dusk');
+                }
+            }
+        }
+        
         return evoluciones;
     }
     
@@ -443,7 +463,10 @@ async function MostrarPokemon(pokemon, speciesData, evolutionData, fuente = 'api
         return false;
     }
     
-    const esRamificado = tieneRamificacionesMultiples(evolutionData.chain);
+    // Detectar si es Rockruff (caso especial con formas de Lycanroc)
+    const esRockruff = evoluciones.includes('rockruff') && evoluciones.some(e => e.includes('lycanroc'));
+    
+    const esRamificado = tieneRamificacionesMultiples(evolutionData.chain) || esRockruff;
     const nodoRamificacion = esRamificado ? encontrarNodoDeRamificacion(evolutionData.chain) : null;
     
     // Construimos el HTML de evoluciones
@@ -452,6 +475,42 @@ async function MostrarPokemon(pokemon, speciesData, evolutionData, fuente = 'api
     if (evolucionesConSprites.length === 1) {
         // Si solo hay un pokémon (no tiene evoluciones)
         evolucionesHTML = '<p>Este Pokémon no tiene evoluciones.</p>';
+    } else if (esRockruff) {
+        // CASO ESPECIAL ROCKRUFF: Mostrar Rockruff → Grid con las 3 formas
+        const rockruffData = evolucionesConSprites.find(e => e.nombre === 'rockruff');
+        // Filtrar solo las formas válidas de Lycanroc (con sufijo y que tengan sprite)
+        const formasLycanroc = evolucionesConSprites.filter(e => 
+            e.nombre.includes('lycanroc-') && e.sprite !== null
+        );
+        
+        evolucionesHTML += '<div class="linea-pre-ramificacion">';
+        
+        // Mostrar Rockruff
+        if (rockruffData) {
+            const esActual = rockruffData.nombre === pokemon.name;
+            evolucionesHTML += `
+                <div class="card-evolucion-lineal ${esActual ? 'evolucion-actual' : ''}" data-pokemon="${rockruffData.nombre}">
+                    ${rockruffData.sprite ? `<img src="${rockruffData.sprite}" alt="${rockruffData.nombre}" class="sprite-evolucion-lineal">` : ''}
+                    <div class="nombre-evolucion-lineal">${rockruffData.nombre.toUpperCase()}</div>
+                </div>`;
+            evolucionesHTML += '<span class="flecha-evolucion">→</span>';
+        }
+        
+        evolucionesHTML += '</div>';
+        
+        // Mostrar grid solo con las 3 formas de Lycanroc (sin cuadro genérico)
+        evolucionesHTML += '<div class="grid-evoluciones">';
+        
+        // Agregar las 3 formas con sprites
+        formasLycanroc.forEach(evoData => {
+            const esActual = evoData.nombre === pokemon.name;
+            evolucionesHTML += `
+                <div class="card-evolucion ${esActual ? 'evolucion-actual' : ''}" data-pokemon="${evoData.nombre}">
+                    ${evoData.sprite ? `<img src="${evoData.sprite}" alt="${evoData.nombre}" class="sprite-evolucion-card">` : ''}
+                    <div class="nombre-evolucion">${evoData.nombre.toUpperCase()}</div>
+                </div>`;
+        });
+        evolucionesHTML += '</div>';
     } else if (esRamificado && nodoRamificacion) {
         // CASO RAMIFICADO: Mostrar línea hasta el punto de ramificación + grid
         
